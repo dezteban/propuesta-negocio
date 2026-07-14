@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cómo trabajaríamos juntos</title>
+<style>
+  html,body{margin:0;padding:0}
+  body{background:#EEF3F5;min-height:100vh}
+  @media (prefers-color-scheme:dark){body{background:#0A1922}}
+</style>
+</head>
+<body>
+<style>
+  :root{
+    --bg:#EEF3F5; --card:#FFFFFF; --ink:#16323F; --muted:#5C6E77; --line:#DCE6EB;
+    --teal:#1C7293; --deep:#0E3A53; --gold:#B9862B; --gold-soft:#F4E7C9; --teal-soft:#E7F0F4;
+    --title:#0B2A3A;
+    --cover-bg:#0E3A53; --cover-ink:#FFFFFF; --cover-sub:#B8CEDC; --cover-gold:#E9C46A;
+    --shadow:0 10px 30px rgba(16,50,70,.12); --radius:18px;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0A1922; --card:#12303F; --ink:#EAF1F4; --muted:#9DB4C1; --line:#22485C;
+      --teal:#5AA9CC; --gold:#E9C46A; --gold-soft:#3A3320; --teal-soft:#123444; --title:#EAF1F4;
+      --shadow:0 12px 34px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#EEF3F5; --card:#FFFFFF; --ink:#16323F; --muted:#5C6E77; --line:#DCE6EB;
+    --teal:#1C7293; --gold:#B9862B; --gold-soft:#F4E7C9; --teal-soft:#E7F0F4; --title:#0B2A3A;
+    --shadow:0 10px 30px rgba(16,50,70,.12);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A1922; --card:#12303F; --ink:#EAF1F4; --muted:#9DB4C1; --line:#22485C;
+    --teal:#5AA9CC; --gold:#E9C46A; --gold-soft:#3A3320; --teal-soft:#123444; --title:#EAF1F4;
+    --shadow:0 12px 34px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  .wrap{font-family:var(--sans);color:var(--ink);max-width:920px;margin:0 auto;padding:1.5rem 1rem 2.5rem}
+  .topbar{display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem}
+  .counter{font-size:.78rem;color:var(--muted);letter-spacing:.03em}
+  .dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line);border:none;padding:0;cursor:pointer;transition:background .2s,transform .2s}
+  .dot[aria-current="true"]{background:var(--teal);transform:scale(1.25)}
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    min-height:470px;padding:2.4rem 2.6rem;position:relative;overflow:hidden}
+  .stage.cover{background:var(--cover-bg);border-color:transparent;color:var(--cover-ink)}
+  .stage.cover .ring{position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;
+    border:1.5px solid rgba(233,196,106,.45)}
+  .stage.cover .ring:after{content:"";position:absolute;right:38px;top:150px;width:14px;height:14px;border-radius:50%;background:var(--cover-gold)}
+  .kicker{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem}
+  .cover .kicker{color:var(--cover-gold)}
+  h1.slidet{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0 0 1.1rem}
+  .cover h1.slidet{font-size:2.5rem;color:var(--cover-ink);max-width:15ch}
+  .stage:not(.cover) h1.slidet{font-size:1.72rem;color:var(--title)}
+  .sub{font-size:1.1rem;color:var(--cover-sub);max-width:42ch;line-height:1.5}
+  .foot{position:absolute;left:2.6rem;bottom:1.5rem;font-size:.82rem;color:var(--cover-sub);font-style:italic}
+  ul.bul{list-style:none;margin:.4rem 0 0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+  ul.bul li{position:relative;padding-left:1.3rem;font-size:1.02rem;line-height:1.55;color:var(--ink);max-width:62ch}
+  ul.bul li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-top:.3rem}
+  .mcard{background:var(--teal-soft);border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.1rem}
+  .mcard .lbl{font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin-bottom:.45rem}
+  .mcard .mt{font-family:var(--serif);font-size:1.12rem;color:var(--ink);margin-bottom:.35rem}
+  .mcard .md{font-size:.92rem;color:var(--muted);line-height:1.5}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:.3rem}
+  .note-d{margin-top:.9rem;border:1.5px dashed var(--gold);background:var(--gold-soft);border-radius:14px;padding:.9rem 1.1rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+  .badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;background:var(--gold-soft);color:var(--gold);border-radius:20px;padding:.28rem .8rem;margin-bottom:.9rem}
+  .twrap{overflow-x:auto}
+  table.cobro{border-collapse:separate;border-spacing:0 7px;width:100%;min-width:560px;font-size:.92rem}
+  table.cobro th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:0 .8rem .2rem}
+  table.cobro td{background:var(--teal-soft);padding:.7rem .8rem;color:var(--muted);vertical-align:middle}
+  table.cobro td:first-child{color:var(--ink);font-weight:600;border-radius:10px 0 0 10px;white-space:nowrap}
+  table.cobro td:last-child{border-radius:0 10px 10px 0}
+  .banner{background:var(--deep);color:var(--cover-gold);border-radius:14px;padding:1.15rem;text-align:center;
+    font-family:var(--serif);font-size:1.4rem;margin:.2rem 0 1.1rem}
+  .wall{display:flex;align-items:center;gap:.8rem;margin:.3rem 0 1.1rem}
+  .wall .panel{flex:1;background:var(--teal-soft);border:1px solid var(--line);border-radius:14px;padding:.9rem;text-align:center}
+  .wall .panel .pt{font-weight:600;color:var(--ink);font-size:.98rem}
+  .wall .panel .pd{font-size:.86rem;color:var(--muted);margin-top:.2rem}
+  .wall .shield{flex:0 0 92px;height:92px;border-radius:50%;background:var(--deep);color:var(--cover-gold);
+    display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;letter-spacing:.06em;border:2px solid var(--cover-gold)}
+  .steps{display:flex;align-items:stretch;gap:.5rem;margin-top:.3rem}
+  .step{flex:1;background:var(--teal-soft);border:1px solid var(--line);border-radius:14px;padding:1.05rem}
+  .step .num{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:.55rem}
+  .step .st{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:.25rem}
+  .step .sd{font-size:.9rem;color:var(--muted);line-height:1.45}
+  .chev{align-self:center;color:var(--teal);font-size:1.6rem;font-weight:700}
+  .bigphrase{font-family:var(--serif);font-size:1.85rem;line-height:1.32;color:var(--cover-ink);max-width:25ch;text-wrap:balance}
+  .controls{display:flex;align-items:center;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+  button.nav{font-family:var(--sans);font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:.5rem .95rem;cursor:pointer;transition:background .15s,border-color .15s}
+  button.nav:hover:not(:disabled){border-color:var(--teal)}
+  button.nav:disabled{opacity:.4;cursor:default}
+  button.nav:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .notestog{margin-left:auto;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.4rem;cursor:pointer}
+  .notes{margin-top:.7rem;background:var(--teal-soft);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;
+    font-style:italic;color:var(--muted);line-height:1.6}
+  .caption{font-size:.85rem;color:var(--muted);font-style:italic;margin-top:.9rem}
+  @media (max-width:640px){
+    .stage{padding:1.6rem 1.4rem;min-height:430px}
+    .cover h1.slidet{font-size:1.9rem}.stage:not(.cover) h1.slidet{font-size:1.4rem}
+    .grid3,.grid2,.steps{grid-template-columns:1fr;flex-direction:column}
+    .chev{transform:rotate(90deg)}
+    .foot{position:static;margin-top:1.2rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="counter" id="counter"></span>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="stage" id="stage" aria-live="polite"></div>
+  <div class="controls">
+    <button class="nav" id="prev">← Anterior</button>
+    <button class="nav" id="next">Siguiente →</button>
+    <label class="notestog"><input type="checkbox" id="ntog"> Notas del presentador</label>
+  </div>
+  <div class="notes" id="notes" hidden></div>
+</div>
+
+<script>
+(function(){
+  const g3=(cards)=>`<div class="grid3">${cards.map(c=>`<div class="mcard"><div class="lbl">${c.l}</div><div class="mt">${c.t}</div><div class="md">${c.d}</div></div>`).join('')}</div>`;
+  const bullets=(arr)=>`<ul class="bul">${arr.map(b=>`<li>${b}</li>`).join('')}</ul>`;
+  const S=[
+    {cover:true, k:"La propuesta",
+     html:`<h1 class="slidet">Un negocio construido sobre una autoridad que se ganó con años</h1>
+       <div class="sub">Cómo lo estructuramos y lo repartimos — y con qué reglas.</div>
+       <div class="foot">Documento de conversación · Nada está acordado · No pedimos firmar hoy</div>`,
+     n:"Antes de hablar de dinero, hablemos de por qué. Esto nace de algo que María Luisa construyó en toda una carrera: confianza. Hoy solo queremos que entiendan el proceso."},
+    {k:"Pilares de ingreso", t:"De dónde vendría el dinero: tres pilares",
+     html:g3([
+       {l:"Servicios",t:"Servicios de la Dra.",d:"Consultoría a gobiernos y organismos, y conferencias. Ingreso limpio y temprano."},
+       {l:"Productos",t:"Productos y programas",d:"Cursos y diplomados con su firma. Se crean una vez y se venden muchas veces."},
+       {l:"Categoría",t:"Programa amurallado",d:"Educación financiada por industria, con una muralla estricta que protege su nombre."}])
+       +`<div class="caption">Los tres pilares se apoyan en lo mismo: contenido creíble e independiente.</div>`,
+     n:"El dinero puede venir de tres lugares: lo que hace ella directamente, productos que se crean una vez y se venden muchas, y un programa que la industria financia con una muralla estricta."},
+    {k:"Los socios", t:"Tres personas, tres expertises",
+     html:g3([
+       {l:"Credibilidad y expertise técnico",t:"María Luisa",d:"Su credibilidad y su expertise técnico: criterio científico, conocimiento y autoridad. Sin ella no hay negocio; ella es gran parte del producto."},
+       {l:"Marketing, ventas y marca",t:"Roberto",d:"Marketing, ventas y gestión de marca: coloca el producto, genera el pipeline de ventas y construye la marca."},
+       {l:"Finanzas y evaluación de inversión",t:"Daniel",d:"Gestión financiera y administrativa, y evaluación de inversión. Estructura el modelo de socios y aporta objetividad."}])
+       +`<div class="caption">Cada quien es fuerte en algo distinto, y los tres se necesitan.</div>`,
+     n:"María Luisa es el corazón: su credibilidad y su expertise técnico son el activo. Roberto es marketing, ventas y marca. Mi papel es la gestión financiera y administrativa y la evaluación de inversión, y ser la parte objetiva."},
+    {k:"Cómo se paga", t:"A cada quien se le paga por dos cosas",
+     html:`<div class="grid2">
+        <div class="mcard"><div class="mt">1 · Por lo que aportás</div><div class="md">Tu trabajo: María Luisa por el producto (credibilidad y contenido); Roberto por marketing y ventas; Daniel por las finanzas y la evaluación de inversión.</div></div>
+        <div class="mcard"><div class="mt">2 · Por ser dueño</div><div class="md">Los tres son socios: a cada uno le toca una parte de lo que el negocio valga con el tiempo.</div></div></div>
+       <div class="note-d"><b>Ser dueño se forma con dos aportes:</b> tu trabajo (sweat equity) y un aporte de capital inicial (a calcular). El dinero adicional, más adelante, entra como préstamo — lo vemos en la próxima.</div>`,
+     n:"Todos son dueños por dos aportes: su trabajo y un aporte de capital inicial que vamos a calcular. Si más adelante hace falta más plata, esa entra como préstamo y no cambia la propiedad."},
+    {k:"El capital", t:"Un aporte inicial, y lo demás como préstamo",
+     html:`<div class="grid2">
+        <div class="mcard"><div class="lbl">La base · forma la propiedad</div><div class="mt">Trabajo + capital inicial</div><div class="md">La propiedad (equity) se forma con dos aportes iniciales: el <b>trabajo</b> de cada uno (sweat equity) y un <b>aporte de capital inicial</b> en dinero — cuánto, lo calcula el modelo. Esto define el % de cada dueño.</div></div>
+        <div class="mcard"><div class="lbl">Encima · si hace falta más</div><div class="mt">Adicionales = préstamo</div><div class="md">Si más adelante el negocio necesita más dinero, entra como <b>préstamo</b> (se devuelve, con un reconocimiento pequeño) y <b>NO cambia la estructura de propiedad</b>. Nadie se diluye.</div></div></div>
+       <div class="note-d"><b>En dos capas:</b> primero se define la propiedad (trabajo + capital inicial); todo lo que venga después es préstamo, que se devuelve y no toca esa propiedad.</div>`,
+     n:"Sí hay que poner algo de dinero al inicio. La propiedad se forma con dos cosas: el trabajo de cada uno y un aporte de capital inicial que vamos a calcular; eso define los porcentajes. Después, si hace falta más plata, entra como préstamo: se devuelve y no cambia quién es dueño de qué."},
+    {k:"El cuadro", t:"Cómo cobra cada quien",
+     html:`<span class="badge">Ejemplos, no acordados</span>
+       <div class="twrap"><table class="cobro"><thead><tr><th></th><th>Por su trabajo</th><th>Dueño</th><th>Si pone dinero extra</th></tr></thead><tbody>
+        <tr><td>María Luisa</td><td>Honorarios + regalía por productos con su firma</td><td>Sí</td><td>Préstamo</td></tr>
+        <tr><td>Roberto</td><td>Retiro pequeño → honorario de mercado por marketing y ventas</td><td>Sí</td><td>Préstamo</td></tr>
+        <tr><td>Daniel</td><td>Retiro pequeño → honorario de mercado por las finanzas</td><td>Sí</td><td>Préstamo</td></tr></tbody></table></div>
+       <div class="note-d"><b>¿Qué es un “retiro pequeño”?</b> Un adelanto modesto que cobran Roberto y Daniel por operar mientras el negocio arranca — no es un sueldo completo. Cambia por fases (slide siguiente).</div>`,
+     n:"María Luisa tiene tres vías porque su aporte es único. Roberto y yo entramos con el mismo molde. El retiro es un adelanto chico mientras el negocio arranca; lo explico en la próxima. Los montos son ejemplos, no propuestas cerradas."},
+    {k:"El retiro, por fases", t:"El “retiro” de los operadores cambia con el tiempo",
+     html:`<div class="grid2">
+        <div class="mcard"><div class="lbl">Fase 1 · hasta el equilibrio</div><div class="mt">Retiro pequeño (aporte)</div><div class="md">Mientras el negocio todavía no cubre sus costos, Roberto y Daniel cobran solo un adelanto modesto. Gran parte de su trabajo es un aporte al negocio (invierten su tiempo).</div></div>
+        <div class="mcard"><div class="lbl">Fase 2 · negocio sostenible</div><div class="mt">Honorario a valor de mercado</div><div class="md">Cuando el negocio ya se sostiene, deja de ser un retiro/aporte y pasa a ser un costo operativo normal: un honorario de mercado, como el de cualquier profesional.</div></div></div>
+       <div class="note-d"><b>Punto de equilibrio (break-even):</b> el momento en que los ingresos alcanzan para cubrir los costos. Antes de ahí, los operadores se subremuneran para cuidar la caja; después, cobran lo justo de mercado.</div>`,
+     n:"El retiro no es un sueldo completo: es un adelanto chico mientras el negocio arranca. En esa primera fase, buena parte del trabajo de Roberto y mío es un aporte. Cuando el negocio llega a cubrir sus costos, eso pasa a ser un costo operativo normal, pagado a valor de mercado."},
+    {k:"Regla sagrada", t:"La independencia de María Luisa",
+     html:`<div class="wall">
+        <div class="panel"><div class="pt">Dinero de industria</div><div class="pd">va solo al programa educativo</div></div>
+        <div class="shield">MURALLA</div>
+        <div class="panel"><div class="pt">María Luisa</div><div class="pd">independiente, con la última palabra</div></div></div>`
+       +bullets([
+        "Nadie le dice qué decir; no se promueve ningún producto.",
+        "Ella tiene veto sobre cada patrocinador y sobre el uso de su nombre.",
+        "Su credibilidad es lo que hace valioso todo: cuidarla es proteger el proyecto."]),
+     n:"Esta es la regla que no se toca. Si alguien pensara que la compraron, se pierde la confianza y el negocio no vale nada. Protegerla a ella es proteger el proyecto entero."},
+    {k:"Transparencia", t:"Nada está decidido: el modelo decide, a valor de mercado",
+     html:`<div class="banner">Primero medir, después repartir.</div>`
+       +bullets([
+        "Los porcentajes de propiedad NO están fijados — ningún número puesto a dedo.",
+        "Todo lo que los socios le aportamos al negocio se paga a <b>valor de mercado</b>: el mismo precio que si se lo pagáramos a un tercero por hacer lo mismo.",
+        "Los pesos salen de un modelo financiero objetivo que mira cuánto aporta cada quien y qué puede pagar el negocio sin volverse insostenible.",
+        "El papel de Daniel: que el reparto se apoye en datos, no en quién insiste más."]),
+     n:"Hoy no sabemos los porcentajes, y está bien. Regla de oro: todo lo que aportamos se valora a precio de mercado —lo mismo que le pagaríamos a un tercero—, para que sea justo. De ahí, el modelo saca el reparto."},
+    {k:"El camino", t:"Los siguientes pasos",
+     html:`<div class="steps">
+        <div class="step"><div class="num">1</div><div class="st">MOU</div><div class="sd">Anotar las reglas del juego, sin los números. Un apretón de manos por escrito.</div></div>
+        <div class="chev">›</div>
+        <div class="step"><div class="num">2</div><div class="st">Modelo</div><div class="sd">Costos reales que determinan el peso de cada quién en la propiedad.</div></div>
+        <div class="chev">›</div>
+        <div class="step"><div class="num">3</div><div class="st">Empresa</div><div class="sd">Constitución de la sociedad y acuerdo de socios, con los números en la mano.</div></div></div>
+       <div class="caption">Cada paso se decide con calma; en cualquier punto podemos ajustar, validar más o parar.</div>`,
+     n:"El camino son tres pasos, en orden: principios, modelo con costos reales, y formalizar. Nada de esto es hoy."},
+    {cover:true, k:"En una frase",
+     html:`<div class="bigphrase">Entramos con reglas justas y claras, probamos si el negocio funciona, y repartimos con datos — cuidando siempre la credibilidad de María Luisa.</div>
+       <div class="foot">Hoy no pedimos firmar nada: solo que el proceso les dé confianza.</div>`,
+     n:"Entramos con reglas justas, probamos, y repartimos con datos —cuidando siempre la credibilidad de María Luisa—. No hay que firmar nada hoy. Gracias por la confianza."}
+  ];
+  let i=0;
+  const stage=document.getElementById('stage'), notes=document.getElementById('notes'),
+        ntog=document.getElementById('ntog'), counter=document.getElementById('counter'),
+        dots=document.getElementById('dots'), prev=document.getElementById('prev'), next=document.getElementById('next');
+  dots.innerHTML=S.map((_,j)=>`<button class="dot" data-j="${j}" aria-label="Ir al slide ${j+1}"></button>`).join('');
+  function render(){
+    const s=S[i];
+    stage.className='stage'+(s.cover?' cover':'');
+    stage.innerHTML=(s.cover?`<div class="ring"></div>`:'')+`<div class="kicker">${s.k}</div>`+(s.t?`<h1 class="slidet">${s.t}</h1>`:'')+s.html;
+    notes.textContent=s.n||'';
+    counter.textContent=`Slide ${i+1} de ${S.length}`;
+    dots.querySelectorAll('.dot').forEach((d,j)=>d.setAttribute('aria-current', j===i?'true':'false'));
+    prev.disabled=(i===0); next.disabled=(i===S.length-1);
+  }
+  const go=(d)=>{const ni=i+d; if(ni>=0&&ni<S.length){i=ni;render();}};
+  prev.onclick=()=>go(-1); next.onclick=()=>go(1);
+  dots.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{i=+d.dataset.j;render();});
+  ntog.onchange=()=>{notes.hidden=!ntog.checked;};
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+  render();
+})();
+</script>
+
+</body>
+</html>
